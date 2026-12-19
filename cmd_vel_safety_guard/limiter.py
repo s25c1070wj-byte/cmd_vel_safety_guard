@@ -1,6 +1,10 @@
 # Copyright 2026 Dewa Hansana
 # SPDX-FileCopyrightText: 2026 Dewa Hansana
 # SPDX-License-Identifier: BSD-3-Clause
+#
+# Use of this source code is governed by a BSD-style
+# license that can be found in the LICENSE file or at
+# https://developers.google.com/open-source/licenses/bsd
 
 from dataclasses import dataclass
 import math
@@ -142,9 +146,10 @@ class VelocitySafetyLimiter:
         if dt_sec < 0.0:
             dt_sec = 0.0
 
-        since_last = (
-            float('inf') if self._last_cmd_time is None else max(0.0, now_sec - self._last_cmd_time)
-        )
+        if self._last_cmd_time is None:
+            since_last = float('inf')
+        else:
+            since_last = max(0.0, now_sec - self._last_cmd_time)
 
         if self._estop_latched:
             self._current_lin = 0.0

@@ -1,17 +1,20 @@
 # Copyright 2026 Dewa Hansana
 # SPDX-FileCopyrightText: 2026 Dewa Hansana
 # SPDX-License-Identifier: BSD-3-Clause
+#
+# Use of this source code is governed by a BSD-style
+# license that can be found in the LICENSE file or at
+# https://developers.google.com/open-source/licenses/bsd
 
 import math
 
+from cmd_vel_safety_guard.limiter import SafetyLimits, VelocitySafetyLimiter
 from diagnostic_msgs.msg import DiagnosticStatus, KeyValue
 from geometry_msgs.msg import Twist
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Bool
 from std_srvs.srv import Trigger
-
-from cmd_vel_safety_guard.limiter import SafetyLimits, VelocitySafetyLimiter
 
 
 class SafetyGuardNode(Node):
