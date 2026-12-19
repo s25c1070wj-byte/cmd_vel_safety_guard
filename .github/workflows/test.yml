@@ -1,0 +1,43 @@
+# Copyright 2026 Dewa Hansana
+# SPDX-FileCopyrightText: 2026 Dewa Hansana
+# SPDX-License-Identifier: BSD-3-Clause
+
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ros2-jazzy-test:
+    runs-on: ubuntu-24.04
+    container:
+      image: ros:jazzy-ros-base
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          path: ros2_ws/src/cmd_vel_safety_guard
+
+      - name: Install ROS 2 dependencies and test tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends             ros-jazzy-diagnostic-msgs             ros-jazzy-ament-copyright             ros-jazzy-ament-flake8             ros-jazzy-ament-pep257             python3-pytest             python3-colcon-common-extensions
+          rm -rf /var/lib/apt/lists/*
+
+      - name: Build and run colcon tests
+        shell: bash
+        run: |
+          set -e
+          source /opt/ros/jazzy/setup.bash
+          cd ros2_ws
+          colcon build --symlink-install --packages-select cmd_vel_safety_guard
+          colcon test --packages-select cmd_vel_safety_guard --event-handlers console_direct+
+          colcon test-result --verbose
+
+      - name: Run live ROS 2 node integration test
+        shell: bash
+        run: |
+          set -e
+          bash -xv ros2_ws/src/cmd_vel_safety_guard/test/test.bash
